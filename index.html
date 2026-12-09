@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gapwise · Presentación</title>
+  <meta name="description" content="Gapwise estima el nivel MCER (A1–C2) de un texto o de tu voz en seis idiomas y te propone práctica." />
+  <meta name="theme-color" content="#15121a" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Iconos (mismo trazo que la app) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-texto" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+      <symbol id="i-diana" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-cruz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-atras" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+      <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+      <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></symbol>
+      <symbol id="i-copo" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/></symbol>
+      <symbol id="i-fuego" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.6.2 1.6 1 2.6 2 3 .1-3.4-.5-5.8.8-8.4z"/></symbol>
+      <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-birrete" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+      <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-servidor" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+      <symbol id="i-capas" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></symbol>
+      <symbol id="i-ondas" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+      <symbol id="i-repetir" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+      <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+      <symbol id="i-dados" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></symbol>
+      <symbol id="i-pantalla" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></symbol>
+      <symbol id="i-notas" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="logo" viewBox="0 0 32 32"><rect x="2" y="13" width="11" height="16" rx="3.5" fill="#a99bff" stroke="none"/><rect x="19" y="7" width="11" height="22" rx="3.5" fill="#a99bff" stroke="none"/><path class="logo-arco" d="M7.5 12C9 3.5 21.5 1.5 24.5 6.5" fill="none" stroke="#ff8e63" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="fondo" aria-hidden="true">
+    <span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span>
+    <span class="rejilla"></span>
+  </div>
+
+  <div class="progreso" aria-hidden="true"><span id="barra-progreso"></span></div>
+
+  <main id="escenario" aria-live="polite">
+
+    <!-- 0 · PORTADA ============================================================ -->
+    <section class="diapo portada" data-id="portada" data-t="15"
+      data-nota="Hola, somos Gapwise. ¿Qué nivel muestra tu texto o tu voz? Lo estimamos de A1 a C2 en seis idiomas, medimos tu fluidez y te damos práctica.">
+      <div class="saludos" aria-hidden="true">
+        <span style="--x:6%;--y:12%;--r:-8deg;--v:14s">Hello</span>
+        <span style="--x:44%;--y:6%;--r:6deg;--v:17s">Hola</span>
+        <span style="--x:88%;--y:14%;--r:-4deg;--v:15s">Hallo</span>
+        <span style="--x:80%;--y:86%;--r:8deg;--v:19s">Bonjour</span>
+        <span style="--x:40%;--y:90%;--r:-6deg;--v:16s">Olá</span>
+        <span style="--x:4%;--y:80%;--r:5deg;--v:18s">Ciao</span>
+      </div>
+
+      <div class="portada-izq">
+        <div class="marca a"><svg class="logo-svg"><use href="#logo"/></svg><span>gapwise</span></div>
+        <span class="sobre a" style="--d:1">Sistemas Inteligentes · Universidad Nacional de Colombia</span>
+        <h1 class="a" style="--d:2"><span class="linea">¿Qué nivel muestra tu <em class="rotador" id="rotador">texto</em>?</span><br />De A1 a C2, en seis idiomas.</h1>
+        <p class="lead a" style="--d:3">Gapwise estima el nivel MCER de un texto o de tu voz, mide tu fluidez y te propone práctica de inglés sobre lo que te cuesta.</p>
+        <div class="niveles a" style="--d:4" id="niveles-portada">
+          <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
+        </div>
+        <ul class="rasgos a" style="--d:5">
+          <li><span class="burbuja"><svg class="ic"><use href="#i-texto"/></svg></span>Nivel de un texto en 6 idiomas</li>
+          <li><span class="burbuja acento"><svg class="ic"><use href="#i-micro"/></svg></span>Transcripción y fluidez de tu voz</li>
+          <li><span class="burbuja exito"><svg class="ic"><use href="#i-diana"/></svg></span>Ejercicios de inglés con corrección</li>
+        </ul>
+      </div>
+
+      <div class="portada-der a" style="--d:3">
+        <div class="tarjeta mini-demo">
+          <div class="mini-cab">
+            <span class="burbuja peq"><svg class="ic"><use href="#i-texto"/></svg></span>
+            <b>Analizar un texto</b>
+            <span class="etiqueta" id="mini-idioma">ES</span>
+          </div>
+          <div class="mini-texto"><span id="mini-escrito"></span><i class="cursor"></i></div>
+          <div class="barras" id="mini-barras"></div>
+          <div class="mini-res">
+            <span class="suave">Nivel estimado</span>
+            <strong id="mini-nivel">·</strong>
+          </div>
+          <small class="ilustr">Animación ilustrativa</small>
+        </div>
+      </div>
+
+      <p class="equipo a" style="--d:6">Joan Sebastian Vargas Mosquera · Carlos Arturo Murcia Andrade · Miguel Angel Martinez Fernández</p>
+      <p class="pista a" style="--d:7">Pulsa <kbd>→</kbd> para empezar</p>
+    </section>
+
+    <!-- 1 · NECESIDAD ============================================================ -->
+    <section class="diapo" data-id="necesidad" data-t="20"
+      data-nota="Hoy un examen te da una letra sin explicar, una app te da la misma ruta que a todos y un tutor cobra por hora. Gapwise te da tu nivel en segundos y te hace practicar lo que te cuesta.">
+      <header class="cabeza">
+        <span class="sobre a">La necesidad</span>
+        <h2 class="a" style="--d:1">Saber tu nivel no basta.<br />Hay que <em>practicar lo que te falta</em>.</h2>
+      </header>
+
+      <div class="necesidad">
+        <div class="hoy">
+          <article class="tarjeta dolor a" style="--d:2">
+            <span class="burbuja gris"><svg class="ic"><use href="#i-birrete"/></svg></span>
+            <div><h3>Examen de nivel</h3><p>Te da una letra, sin explicación. Y cuesta.</p></div>
+            <svg class="ic tache"><use href="#i-cruz"/></svg>
+          </article>
+          <article class="tarjeta dolor a" style="--d:3">
+            <span class="burbuja gris"><svg class="ic"><use href="#i-capas"/></svg></span>
+            <div><h3>App de idiomas</h3><p>La misma ruta para todos, sin mirar tus errores.</p></div>
+            <svg class="ic tache"><use href="#i-cruz"/></svg>
+          </article>
+          <article class="tarjeta dolor a" style="--d:4">
+            <span class="burbuja gris"><svg class="ic"><use href="#i-usuario"/></svg></span>
+            <div><h3>Tutor particular</h3><p>Te explica, pero cobra por hora.</p></div>
+            <svg class="ic tache"><use href="#i-cruz"/></svg>
+          </article>
+        </div>
+
+        <div class="flecha-grande a" style="--d:5" aria-hidden="true">
+          <svg viewBox="0 0 120 60"><path d="M4 30h100" /><path d="m88 12 20 18-20 18" /></svg>
+        </div>
+
+        <article class="tarjeta solucion a" style="--d:6">
+          <div class="marca chica"><svg class="logo-svg"><use href="#logo"/></svg><span>gapwise</span></div>
+          <h3>Escribe o habla un par de minutos.</h3>
+          <ol class="pasos-sol">
+            <li style="--o:0"><span class="burbuja"><svg class="ic"><use href="#i-texto"/></svg></span><div><b>Tu nivel A1–C2</b><small>con la probabilidad de cada nivel, en ~5 s</small></div></li>
+            <li style="--o:1"><span class="burbuja acento"><svg class="ic"><use href="#i-ondas"/></svg></span><div><b>Tu fluidez</b><small>palabras por minuto, pausas y muletillas</small></div></li>
+            <li style="--o:2"><span class="burbuja exito"><svg class="ic"><use href="#i-diana"/></svg></span><div><b>Práctica de lo que te cuesta</b><small>ejercicios a tu nivel, corregidos al momento</small></div></li>
+          </ol>
+          <p class="sello"><svg class="ic"><use href="#i-chispa"/></svg>Gratis, en el momento y en 6 idiomas</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2 · PARA QUIÉN ============================================================ -->
+    <section class="diapo" data-id="quien" data-t="15"
+      data-nota="Es para estudiantes hispanohablantes de idiomas, para quien quiere medir cómo habla y para docentes que necesitan una primera orientación. Orienta; no certifica.">
+      <header class="cabeza">
+        <span class="sobre a">Para quién es</span>
+        <h2 class="a" style="--d:1">Para quien aprende un idioma<br />y quiere saber <em>dónde está</em>.</h2>
+      </header>
+
+      <div class="personas">
+        <article class="tarjeta persona a" style="--d:2">
+          <div class="avatar" style="--c:var(--pri)"><svg class="ic"><use href="#i-texto"/></svg></div>
+          <h3>Estudiantes de idiomas</h3>
+          <p class="cita">“¿Mi ensayo ya suena a B2?”</p>
+          <p>Pega su texto y ve su nivel, los niveles vecinos y qué tan seguro está el modelo.</p>
+          <span class="etiqueta">Pensado para hispanohablantes</span>
+        </article>
+        <article class="tarjeta persona a" style="--d:3">
+          <div class="avatar" style="--c:var(--acento)"><svg class="ic"><use href="#i-micro"/></svg></div>
+          <h3>Quien practica para hablar</h3>
+          <p class="cita">“¿Hago demasiadas pausas?”</p>
+          <p>Graba hasta 2 minutos: transcripción, palabras por minuto, pausas largas y muletillas.</p>
+          <span class="etiqueta">El audio se borra</span>
+        </article>
+        <article class="tarjeta persona a" style="--d:4">
+          <div class="avatar" style="--c:var(--exito)"><svg class="ic"><use href="#i-birrete"/></svg></div>
+          <h3>Docentes y tutores</h3>
+          <p class="cita">“¿En qué nivel está este texto?”</p>
+          <p>Una primera orientación en segundos y ejercicios listos sobre el tema que haga falta.</p>
+          <span class="etiqueta">Orientación rápida</span>
+        </article>
+      </div>
+
+      <div class="idiomas-cinta a" style="--d:5">
+        <span>English</span><span>Español</span><span>Deutsch</span><span>Français</span><span>Português</span><span>Italiano</span>
+      </div>
+      <p class="aviso-linea a" style="--d:6"><svg class="ic"><use href="#i-escudo"/></svg><span>Es una estimación del nivel del <b>texto</b>: orienta, no certifica a la persona. No sirve para decidir becas, visas ni admisiones.</span></p>
+    </section>
+
+    <!-- 3 · QUÉ ES Y CÓMO LO HACE ============================================================ -->
+    <section class="diapo" data-id="como" data-t="25"
+      data-nota="Si hablas, Whisper detecta el idioma y transcribe con tiempos por palabra: con eso medimos pausas, velocidad y muletillas. El texto se normaliza y nuestro XLM-R da la probabilidad de cada nivel. Qwen3 escribe ejercicios y un verificador con ERRANT y el propio clasificador los revisa antes de mostrarlos.">
+      <header class="cabeza fila-cabeza">
+        <div>
+          <span class="sobre a">Qué es y cómo lo hace</span>
+          <h2 class="a" style="--d:1">Tres modelos de IA, <em>una sola tubería</em>.</h2>
+        </div>
+        <p class="lead a" style="--d:2">Whisper escucha, XLM-R mide y Qwen3 propone práctica. <b>Toca cada paso.</b></p>
+      </header>
+
+      <div class="tuberia a" style="--d:2" id="tuberia">
+        <svg class="tub-svg" viewBox="0 0 1420 425" aria-hidden="true">
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5d5470"/></marker>
+            <marker id="punta-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff8e63"/></marker>
+          </defs>
+          <path id="p1" class="via" d="M270 80 L338 80" marker-end="url(#punta)"/>
+          <path id="p2" class="via" d="M270 290 L338 290" marker-end="url(#punta)"/>
+          <path id="p3" class="via" d="M440 248 L440 124" marker-end="url(#punta)"/>
+          <path id="p4" class="via" d="M540 290 L608 290" marker-end="url(#punta)"/>
+          <path id="p5" class="via" d="M540 80 L608 80" marker-end="url(#punta)"/>
+          <path id="p6" class="via" d="M810 80 L878 80" marker-end="url(#punta)"/>
+          <path id="p7" class="via" d="M980 122 L980 246" marker-end="url(#punta)"/>
+          <path id="p8" class="via" d="M1080 290 L1138 290" marker-end="url(#punta)"/>
+          <path id="p9" class="via bucle" d="M1240 332 C1240 405 980 405 980 336" marker-end="url(#punta-a)"/>
+          <path id="p10" class="via" d="M1240 248 L1240 124" marker-end="url(#punta)"/>
+          <text x="452" y="192" class="tub-txt">texto transcrito</text>
+          <text x="992" y="190" class="tub-txt">nivel</text>
+          <text x="1252" y="192" class="tub-txt exito">pasa</text>
+          <text x="1110" y="418" class="tub-txt acento" text-anchor="middle">si falla, se regenera con el motivo</text>
+          <g class="puntos">
+            <circle r="5"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="1.4s" begin=".3s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+            <circle r="5" class="pa"><animateMotion dur="1.4s" begin=".9s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="1.4s" begin=".2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="1.8s" begin=".8s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="1.2s" begin="1s" repeatCount="indefinite"><mpath href="#p8"/></animateMotion></circle>
+            <circle r="5" class="pa"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#p9"/></animateMotion></circle>
+            <circle r="5" class="pe"><animateMotion dur="1.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#p10"/></animateMotion></circle>
+          </g>
+        </svg>
+
+        <button class="nodo" style="--x:170px;--y:80px;--o:0" data-n="texto"><span class="burbuja"><svg class="ic"><use href="#i-texto"/></svg></span><span><b>Texto</b><small>escribes</small></span></button>
+        <button class="nodo" style="--x:170px;--y:290px;--o:0" data-n="voz"><span class="burbuja acento"><svg class="ic"><use href="#i-micro"/></svg></span><span><b>Voz</b><small>hablas</small></span></button>
+        <button class="nodo modelo" style="--x:440px;--y:290px;--o:1" data-n="whisper"><span class="burbuja acento"><svg class="ic"><use href="#i-ondas"/></svg></span><span><b>Whisper</b><small>large-v3</small></span></button>
+        <button class="nodo" style="--x:440px;--y:80px;--o:2" data-n="norma"><span class="burbuja gris"><svg class="ic"><use href="#i-repetir"/></svg></span><span><b>Normalización</b><small>como al entrenar</small></span></button>
+        <button class="nodo modelo" style="--x:710px;--y:80px;--o:3" data-n="xlmr"><span class="burbuja"><svg class="ic"><use href="#i-capas"/></svg></span><span><b>XLM-R</b><small>ajustado por nosotros</small></span></button>
+        <button class="nodo" style="--x:710px;--y:290px;--o:2" data-n="fluidez"><span class="burbuja acento"><svg class="ic"><use href="#i-reloj"/></svg></span><span><b>Fluidez</b><small>pausas · ritmo</small></span></button>
+        <button class="nodo salida" style="--x:980px;--y:80px;--o:4" data-n="nivel"><span class="burbuja"><svg class="ic"><use href="#i-grafico"/></svg></span><span><b>Nivel A1–C2</b><small>+ probabilidades</small></span></button>
+        <button class="nodo modelo" style="--x:980px;--y:290px;--o:5" data-n="qwen"><span class="burbuja exito"><svg class="ic"><use href="#i-chispa"/></svg></span><span><b>Qwen3-8B</b><small>escribe ejercicios</small></span></button>
+        <button class="nodo" style="--x:1240px;--y:290px;--o:6" data-n="verif"><span class="burbuja exito"><svg class="ic"><use href="#i-escudo"/></svg></span><span><b>Verificación</b><small>reglas · ERRANT · nivel</small></span></button>
+        <button class="nodo salida" style="--x:1240px;--y:80px;--o:7" data-n="practica"><span class="burbuja exito"><svg class="ic"><use href="#i-diana"/></svg></span><span><b>Práctica</b><small>corregida al momento</small></span></button>
+      </div>
+
+      <div class="tub-pie">
+        <div class="tarjeta detalle-nodo a" style="--d:4" id="detalle-nodo">
+          <span class="burbuja" id="dn-icono"><svg class="ic"><use href="#i-capas"/></svg></span>
+          <div><h3 id="dn-titulo">XLM-R</h3><p id="dn-texto"></p></div>
+        </div>
+        <div class="tarjeta infra a" style="--d:5">
+          <span class="sobre suave">Dónde corre</span>
+          <div class="infra-fila">
+            <span class="pildora"><svg class="ic"><use href="#i-globo"/></svg>Navegador</span>
+            <svg class="ic flechita"><use href="#i-flecha"/></svg>
+            <span class="pildora"><svg class="ic"><use href="#i-servidor"/></svg>Render · web, sin modelos</span>
+            <svg class="ic flechita"><use href="#i-flecha"/></svg>
+            <span class="pildora gpu"><svg class="ic"><use href="#i-rayo"/></svg>Modal · GPU por demanda</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · POR QUÉ ESTA TECNOLOGÍA ============================================================ -->
+    <section class="diapo" data-id="porque" data-t="20"
+      data-nota="XLM-R: un solo modelo para seis idiomas que comparte lo aprendido con los idiomas con pocos datos. Whisper: detecta idioma y da tiempos por palabra. Qwen3: abierto y cabe en una GPU T4. Render más Modal: la GPU solo se enciende cuando alguien la usa.">
+      <header class="cabeza">
+        <span class="sobre a">Por qué usamos lo que usamos</span>
+        <h2 class="a" style="--d:1">Cada pieza se eligió <em>contra una alternativa</em>.</h2>
+      </header>
+
+      <div class="porques">
+        <article class="tarjeta porque a" style="--d:2">
+          <div class="pq-cab"><span class="burbuja"><svg class="ic"><use href="#i-capas"/></svg></span><div><h3>XLM-RoBERTa</h3><small>mide el nivel</small></div></div>
+          <ul>
+            <li><b>Un solo modelo para 6 idiomas</b>, preentrenado en 100: lo que aprende del inglés y el español ayuda al portugués y al italiano, que tienen pocos textos.</li>
+            <li>Lee el texto entero con atención: capta concordancias y conectores, no solo rasgos contados a mano.</li>
+            <li>Cabe en una GPU T4 gratuita.</li>
+          </ul>
+          <p class="descartado"><b>Descartamos:</b> un modelo por idioma (muy pocos datos) y pedirle el nivel a un LLM grande (sin calibrar al MCER, lento y sin probabilidades fiables).</p>
+        </article>
+        <article class="tarjeta porque a" style="--d:3">
+          <div class="pq-cab"><span class="burbuja acento"><svg class="ic"><use href="#i-ondas"/></svg></span><div><h3>Whisper large-v3</h3><small>pasa la voz a texto</small></div></div>
+          <ul>
+            <li>Entrenado con <b>680.000 horas</b> de audio; detecta el idioma y lo restringimos a los 6 nuestros.</li>
+            <li>Da <b>tiempos por palabra</b>: con ellos medimos pausas y velocidad.</li>
+            <li>Licencia MIT. Lo usamos preentrenado y medimos su error.</li>
+          </ul>
+          <p class="descartado"><b>Lo corregimos:</b> con el idioma mal elegido, Whisper <i>traducía</i> en vez de transcribir. Ahora transcribe en el idioma detectado y avisa.</p>
+        </article>
+        <article class="tarjeta porque a" style="--d:4">
+          <div class="pq-cab"><span class="burbuja exito"><svg class="ic"><use href="#i-chispa"/></svg></span><div><h3>Qwen3-8B</h3><small>escribe los ejercicios</small></div></div>
+          <ul>
+            <li><b>Abierto</b> (Apache 2.0) y multilingüe.</li>
+            <li>Cuantizado a <b>4 bits</b>: cabe en una T4 (~5,5 GB).</li>
+            <li>Modo sin razonamiento: devuelve el JSON directo, más rápido.</li>
+          </ul>
+          <p class="descartado"><b>No confiamos a ciegas:</b> cada ejercicio lo revisan reglas, ERRANT y nuestro clasificador antes de mostrarse.</p>
+        </article>
+        <article class="tarjeta porque a" style="--d:5">
+          <div class="pq-cab"><span class="burbuja gris"><svg class="ic"><use href="#i-servidor"/></svg></span><div><h3>Render + Modal</h3><small>lo pone en línea</small></div></div>
+          <ul>
+            <li>La web vive en <b>Render</b> (gratis), sin modelos pesados.</li>
+            <li>Los modelos corren en <b>Modal</b>: GPU por demanda que <b>escala a cero</b> cuando nadie la usa.</li>
+            <li>Secreto compartido por HTTPS entre ambos.</li>
+          </ul>
+          <p class="descartado"><b>Descartamos:</b> Kaggle o Colab como servidor; bloquean o prohíben los túneles.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5 · DATOS ============================================================ -->
+    <section class="diapo" data-id="datos" data-t="20"
+      data-nota="Partimos de más de 45 mil filas y terminamos con 19.784 textos limpios: quitamos duplicados, niveles contradictorios y versiones del mismo ensayo, y normalizamos el formato para que el modelo no reconozca la fuente.">
+      <header class="cabeza">
+        <span class="sobre a">Cómo preparamos los datos</span>
+        <h2 class="a" style="--d:1">De <span class="num" data-contar="45233">45.233</span> filas a <em><span class="num" data-contar="19784">19.784</span> textos limpios</em>.</h2>
+      </header>
+
+      <div class="datos">
+        <div class="tarjeta embudo a" style="--d:2">
+          <ol id="embudo">
+            <li style="--w:1;--o:0"><div class="em-barra"></div><div class="em-txt"><b>Filas de partida</b><small>CSV del inglés (6 corpus) + UniversalCEFR en Hugging Face</small></div><span class="em-n">45.233</span></li>
+            <li style="--w:.993;--o:1"><div class="em-barra"></div><div class="em-txt"><b>Filas inválidas</b><small>COPLE2 con dos niveles por texto, niveles sueltos (“B”), textos de &lt; 3 palabras</small></div><span class="em-n menos">−316</span></li>
+            <li style="--w:.766;--o:2"><div class="em-barra"></div><div class="em-txt"><b>Duplicados exactos</b><small>el mismo texto varias veces, sobre todo en CAES (español)</small></div><span class="em-n menos">−10.280</span></li>
+            <li style="--w:.761;--o:3"><div class="em-barra"></div><div class="em-txt"><b>Niveles en conflicto</b><small>un texto con dos niveles distintos: no sabemos cuál es el bueno</small></div><span class="em-n menos">−236</span></li>
+            <li style="--w:.468;--o:4"><div class="em-barra"></div><div class="em-txt"><b>Casi duplicados</b><small>versiones del mismo ensayo (similitud ≥ 0,8): queda la más larga</small></div><span class="em-n menos">−13.214</span></li>
+            <li style="--w:.437;--o:5" class="final"><div class="em-barra"></div><div class="em-txt"><b>Equilibrio</b><small>máximo 1.500 por nivel en CAES, para no aprender solo español</small></div><span class="em-n menos">−1.403</span></li>
+          </ol>
+          <div class="em-total"><span>Textos listos para entrenar y evaluar</span><b>= 19.784</b></div>
+        </div>
+
+        <div class="datos-der">
+          <div class="tarjeta a" style="--d:3">
+            <span class="sobre suave">Textos por idioma</span>
+            <ul class="barras-idioma">
+              <li style="--w:1;--o:0"><span>Inglés</span><i></i><b>8.169</b></li>
+              <li style="--w:.832;--o:1"><span>Español</span><i></i><b>6.794</b></li>
+              <li style="--w:.245;--o:2"><span>Francés</span><i></i><b>2.005</b></li>
+              <li style="--w:.187;--o:3"><span>Alemán</span><i></i><b>1.529</b></li>
+              <li style="--w:.099;--o:4"><span>Italiano</span><i></i><b>806</b></li>
+              <li style="--w:.059;--o:5"><span>Portugués</span><i></i><b>481</b></li>
+            </ul>
+          </div>
+          <div class="tarjeta normaliza a" style="--d:4">
+            <span class="sobre suave">Normalización del formato</span>
+            <p class="nz-intro">El 99,9 % de CAES traía un espacio antes de cada signo. El modelo podía reconocer la <b>fuente</b> en vez del <b>nivel</b>.</p>
+            <div class="nz-par"><code class="antes">hombre ! Cómo está ?</code><svg class="ic"><use href="#i-flecha"/></svg><code class="despues">hombre! Cómo está?</code></div>
+            <div class="nz-par"><code class="antes">de_antemano</code><svg class="ic"><use href="#i-flecha"/></svg><code class="despues">de antemano</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · SIN FUGAS ============================================================ -->
+    <section class="diapo" data-id="fugas" data-t="20"
+      data-nota="El español daba 97 de QWK: demasiado bueno. Medimos la similitud y el 59 % del test tenía una copia en train. Lo corregimos y el puntaje bajó, a propósito. Partimos por candidato y por fuente, y el código verifica que no haya cruces.">
+      <header class="cabeza">
+        <span class="sobre a">Sin trampas</span>
+        <h2 class="a" style="--d:1">Encontramos <em>3 fugas</em> y las cerramos.</h2>
+      </header>
+
+      <div class="fugas">
+        <div class="tarjeta caes a" style="--d:2" id="caes" data-estado="antes">
+          <div class="caes-cab">
+            <div>
+              <h3>La fuga de CAES (español)</h3>
+              <p class="suave">El español daba QWK 97: demasiado bueno. Medimos cuánto se parecía cada texto de test a su vecino más cercano en train.</p>
+            </div>
+            <div class="conmutador" role="group" aria-label="Antes o después de corregir">
+              <button type="button" data-caes="antes" class="on">Antes</button>
+              <button type="button" data-caes="despues">Después</button>
+            </div>
+          </div>
+          <div class="caes-medidas">
+            <div class="medida">
+              <span class="m-tit">Similitud mediana con su vecino en train</span>
+              <div class="m-pista"><span class="m-barra" id="caes-sim"></span><span class="m-ref" style="--p:.19" title="Otras fuentes: 0,10–0,19"></span></div>
+              <span class="m-val" id="caes-sim-v">0,85</span>
+              <small>otras fuentes: 0,10–0,19</small>
+            </div>
+            <div class="medida">
+              <span class="m-tit">Textos de test con una copia (&gt; 0,8) en train</span>
+              <div class="m-pista"><span class="m-barra" id="caes-cop"></span></div>
+              <span class="m-val" id="caes-cop-v">59 %</span>
+              <small>el modelo reconocía el ensayo, no el nivel</small>
+            </div>
+            <div class="medida">
+              <span class="m-tit">QWK del español en test</span>
+              <div class="m-pista"><span class="m-barra pri" id="caes-qwk"></span></div>
+              <span class="m-val" id="caes-qwk-v">97,3</span>
+              <small id="caes-msg">sospechosamente alto</small>
+            </div>
+          </div>
+          <p class="caes-sol"><svg class="ic"><use href="#i-check"/></svg>Agrupamos las versiones de un mismo ensayo (grafo de similitud) y cada grupo va entero a una sola partición.</p>
+        </div>
+
+        <div class="fugas-der">
+          <div class="tarjeta a" style="--d:3">
+            <span class="sobre suave">Partición final · 6 idiomas</span>
+            <div class="particion" id="particion">
+              <span style="--w:66.1;--c:var(--pri)" title="Train">66 %</span>
+              <span style="--w:12.7;--c:#7d6fd6" title="Validation">13 %</span>
+              <span style="--w:13;--c:var(--acento)" title="Test">13 %</span>
+              <span style="--w:8.2;--c:var(--exito)" title="Test externo">8 %</span>
+            </div>
+            <ul class="leyenda">
+              <li><i style="--c:var(--pri)"></i>Train <b>13.070</b></li>
+              <li><i style="--c:#7d6fd6"></i>Validation <b>2.507</b></li>
+              <li><i style="--c:var(--acento)"></i>Test <b>2.575</b></li>
+              <li><i style="--c:var(--exito)"></i>Test externo <b>1.632</b></li>
+            </ul>
+          </div>
+          <ul class="tarjeta reglas a" style="--d:4">
+            <li><svg class="ic"><use href="#i-usuario"/></svg><div><b>FCE por candidato</b><small>sus dos respuestas nunca quedan en train y test a la vez</small></div></li>
+            <li><svg class="ic"><use href="#i-globo"/></svg><div><b>Fuentes enteras como test externo</b><small>ICLE (inglés), HablaCultura (español), ELG (alemán)</small></div></li>
+            <li><svg class="ic"><use href="#i-capas"/></svg><div><b>70 / 15 / 15 estratificado</b><small>por fuente y por nivel</small></div></li>
+            <li><svg class="ic"><use href="#i-escudo"/></svg><div><b>Lo comprueba el código</b><small>ningún texto ni grupo aparece en dos particiones</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · ENTRENAMIENTO ============================================================ -->
+    <section class="diapo" data-id="entreno" data-t="15"
+      data-nota="Ajustamos XLM-R congelando los embeddings y las 6 capas bajas: entrenamos 43 de 278 millones de parámetros, en unos 7 minutos en una T4. El early stopping guardó la época 2, antes de que empezara a memorizar.">
+      <header class="cabeza">
+        <span class="sobre a">Cómo lo entrenamos</span>
+        <h2 class="a" style="--d:1">Ajuste fino parcial: <em>congelar lo general, entrenar lo específico</em>.</h2>
+      </header>
+
+      <div class="entreno">
+        <div class="tarjeta capas-tarjeta a" style="--d:2">
+          <div class="pila-capas" id="pila-capas"><!-- JS --></div>
+          <div class="capas-ley">
+            <span><i class="fria"></i>Congeladas: conocimiento general del idioma</span>
+            <span><i class="caliente"></i>Entrenadas: se adaptan al nivel MCER</span>
+          </div>
+        </div>
+
+        <div class="entreno-centro">
+          <div class="cifras-entreno">
+            <div class="tarjeta cifra a" style="--d:3"><span class="c-val"><span data-contar="43.1" data-dec="1">43,1</span> M</span><span class="c-nom">de 278 M parámetros se entrenan (15,5 %)</span></div>
+            <div class="tarjeta cifra a" style="--d:4"><span class="c-val">~<span data-contar="7">7</span> min</span><span class="c-nom">en una GPU T4 (408,5 s en total)</span></div>
+            <div class="tarjeta cifra a" style="--d:5"><span class="c-val"><span data-contar="13070">13.070</span></span><span class="c-nom">textos de train en 6 idiomas</span></div>
+          </div>
+          <div class="tarjeta grafica a" style="--d:4">
+            <div class="graf-cab">
+              <span class="sobre suave">Curva de entrenamiento · validation</span>
+              <div class="conmutador" role="group" aria-label="Métrica de la gráfica">
+                <button type="button" data-graf="perdida" class="on">Pérdida</button>
+                <button type="button" data-graf="qwk">QWK</button>
+              </div>
+            </div>
+            <svg id="graf-entreno" viewBox="0 0 660 300" aria-label="Curva de entrenamiento"></svg>
+            <p class="graf-nota" id="graf-nota"></p>
+          </div>
+        </div>
+
+        <ul class="tarjeta config a" style="--d:5">
+          <li><span>Optimizador</span><b>AdamW</b></li>
+          <li><span>Tasa de aprendizaje</span><b>2·10⁻⁵ <small>(cabeza 10⁻⁴)</small></b></li>
+          <li><span>Lote · tokens</span><b>16 · 512</b></li>
+          <li><span>Pérdida</span><b>Entropía cruzada con pesos por clase</b></li>
+          <li><span>Regularización</span><b>Weight decay 0,01 · dropout · warmup 10 %</b></li>
+          <li><span>Early stopping</span><b>Paciencia 2, por QWK</b></li>
+          <li><span>Precisión</span><b>Mixta float16</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 · LÍNEA BASE ============================================================ -->
+    <section class="diapo" data-id="lineabase" data-t="20"
+      data-nota="Lo comparamos con una escalera de seis líneas base, de la más simple a la más fuerte. Gana en las cuatro métricas: más 15,6 de QWK sobre la línea base de rasgos y más 5,8 sobre el mejor clásico. Y no memoriza: 72 % en train y 70 % en test.">
+      <header class="cabeza fila-cabeza">
+        <div>
+          <span class="sobre a">Contra qué se compara</span>
+          <h2 class="a" style="--d:1">Una escalera de 6 líneas base.<br /><em>Gana en las cuatro métricas.</em></h2>
+        </div>
+        <div class="conmutador grande a" style="--d:2" role="group" aria-label="Métrica" id="metrica-lb">
+          <button type="button" data-m="qwk" class="on">QWK</button>
+          <button type="button" data-m="acc">Exactitud</button>
+          <button type="button" data-m="adj">±1 nivel</button>
+          <button type="button" data-m="ext">Fuentes no vistas</button>
+        </div>
+      </header>
+
+      <div class="lineabase">
+        <div class="tarjeta carrera a" style="--d:2">
+          <div class="carrera-cab"><span class="sobre suave" id="lb-titulo">QWK ×100 · test · 2.575 textos en 6 idiomas</span></div>
+          <ol id="carrera"><!-- JS --></ol>
+        </div>
+
+        <div class="lb-der">
+          <div class="tarjeta delta a" style="--d:3">
+            <span class="d-val" id="lb-delta-base">+15,6</span>
+            <span class="d-nom">sobre la <b>línea base de rasgos</b> (rasgos lingüísticos + KNN)</span>
+          </div>
+          <div class="tarjeta delta a" style="--d:4">
+            <span class="d-val" id="lb-delta-mejor">+5,8</span>
+            <span class="d-nom">sobre el <b>mejor modelo clásico</b> en esa métrica</span>
+          </div>
+          <div class="tarjeta memoriza a" style="--d:5">
+            <span class="sobre suave">¿Memoriza o generaliza? · exactitud</span>
+            <div class="pesa">
+              <span class="p-nom">Rasgos + KNN</span>
+              <div class="p-eje"><i class="p-tr" style="--p:99.8"></i><i class="p-te" style="--p:51.9"></i><span class="p-linea" style="--a:51.9;--b:99.8"></span></div>
+              <span class="p-gap mal">−47,9</span>
+            </div>
+            <div class="pesa">
+              <span class="p-nom">XLM-R</span>
+              <div class="p-eje"><i class="p-tr" style="--p:72.1"></i><i class="p-te" style="--p:69.9"></i><span class="p-linea" style="--a:69.9;--b:72.1"></span></div>
+              <span class="p-gap bien">−2,2</span>
+            </div>
+            <div class="p-ley"><span><i class="p-tr"></i>train</span><span><i class="p-te"></i>test</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · EXACTITUD ============================================================ -->
+    <section class="diapo" data-id="exactitud" data-t="20"
+      data-nota="En 2.575 textos de prueba: 69,9 % de acierto exacto y 96,4 % a un nivel o menos. Usamos QWK porque errar por 3 niveles debe costar 9 veces más que errar por uno. En fuentes nunca vistas baja, y lo mostramos.">
+      <header class="cabeza fila-cabeza">
+        <div>
+          <span class="sobre a">Qué tan exacto es</span>
+          <h2 class="a" style="--d:1">96 de cada 100 textos, <em>a un nivel o menos</em>.</h2>
+        </div>
+        <div class="conmutador grande a" style="--d:2" role="group" aria-label="Conjunto" id="conj-ex">
+          <button type="button" data-c="test" class="on">Test · 2.575 textos</button>
+          <button type="button" data-c="ext">Fuentes no vistas · 1.632</button>
+        </div>
+      </header>
+
+      <div class="anillos" id="anillos">
+        <div class="tarjeta anillo a" style="--d:2" data-test="69.9" data-ext="35.4"><svg viewBox="0 0 120 120"><circle class="pista" cx="60" cy="60" r="50"/><circle class="arco" cx="60" cy="60" r="50"/></svg><div class="an-txt"><b><span class="an-v">69,9</span> %</b><span>Nivel exacto</span></div></div>
+        <div class="tarjeta anillo destacado a" style="--d:3" data-test="96.4" data-ext="84.3"><svg viewBox="0 0 120 120"><circle class="pista" cx="60" cy="60" r="50"/><circle class="arco" cx="60" cy="60" r="50"/></svg><div class="an-txt"><b><span class="an-v">96,4</span> %</b><span>Exactitud a ±1 nivel</span></div></div>
+        <div class="tarjeta anillo a" style="--d:4" data-test="87.9" data-ext="49.1"><svg viewBox="0 0 120 120"><circle class="pista" cx="60" cy="60" r="50"/><circle class="arco" cx="60" cy="60" r="50"/></svg><div class="an-txt"><b><span class="an-v">87,9</span></b><span>QWK ×100 · métrica principal</span></div></div>
+        <div class="tarjeta anillo a" style="--d:5" data-test="68.2" data-ext="27.8"><svg viewBox="0 0 120 120"><circle class="pista" cx="60" cy="60" r="50"/><circle class="arco" cx="60" cy="60" r="50"/></svg><div class="an-txt"><b><span class="an-v">68,2</span> %</b><span>F1 macro (niveles raros)</span></div></div>
+      </div>
+      <p class="nota-conj a" style="--d:5" id="nota-conj">Referencia: predecir siempre el nivel más común acierta el 26,8 % y da QWK 0.</p>
+
+      <div class="ex-abajo">
+        <div class="tarjeta a" style="--d:6">
+          <span class="sobre suave">QWK en test por idioma</span>
+          <ul class="por-idioma">
+            <li style="--w:.968"><span>Español</span><i></i><b>96,8<sup>*</sup></b></li>
+            <li style="--w:.846"><span>Alemán</span><i></i><b>84,6</b></li>
+            <li style="--w:.825"><span>Inglés</span><i></i><b>82,5</b></li>
+            <li style="--w:.763"><span>Francés</span><i></i><b>76,3</b></li>
+            <li style="--w:.686"><span>Italiano</span><i></i><b>68,6</b></li>
+            <li style="--w:.667"><span>Portugués</span><i></i><b>66,7</b></li>
+          </ul>
+          <small class="suave">* Inflado: en CAES cada nivel respondió consignas distintas. Lo reportamos así.</small>
+        </div>
+        <div class="tarjeta qwk-expl a" style="--d:7">
+          <div>
+            <span class="sobre suave">¿Por qué QWK? Toca una celda</span>
+            <p id="qwk-txt" class="qwk-txt"></p>
+          </div>
+          <div class="matriz" id="matriz" aria-label="Penalización del QWK por distancia entre niveles"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · VERIFICACIÓN ============================================================ -->
+    <section class="diapo" data-id="verificacion" data-t="15"
+      data-nota="Test medido una sola vez, fuentes externas, bootstrap para saber que no es suerte, validación cruzada, Whisper medido en 6 idiomas, el LLM revisado por herramientas y más de 340 pruebas automáticas.">
+      <header class="cabeza">
+        <span class="sobre a">Cómo lo verificamos</span>
+        <h2 class="a" style="--d:1">No nos creímos nuestras propias cifras.</h2>
+      </header>
+
+      <div class="verifs">
+        <article class="tarjeta verif a" style="--d:2"><span class="v-check"><svg class="ic"><use href="#i-check"/></svg></span><h3>Test intocable</h3><p>Todo se eligió con validation. El test se midió <b>una sola vez</b>, al final.</p></article>
+        <article class="tarjeta verif a" style="--d:3"><span class="v-check"><svg class="ic"><use href="#i-check"/></svg></span><h3>Fuentes nunca vistas</h3><p>Corpus enteros fuera del entrenamiento: ICLE, HablaCultura y ELG. Es la cifra más cercana al uso real.</p></article>
+        <article class="tarjeta verif a" style="--d:4"><span class="v-check"><svg class="ic"><use href="#i-check"/></svg></span><h3>No es suerte</h3><p>Bootstrap con 1.000 remuestreos. En inglés, el transformer supera a los rasgos por <b>+7,6 QWK</b> (IC 95 %: +5,1 a +10,1).</p><div class="ic-barra" aria-hidden="true"><span class="cero">0</span><span class="rango" style="--a:5.1;--b:10.1"></span><span class="punto" style="--p:7.6"></span></div></article>
+        <article class="tarjeta verif a" style="--d:5"><span class="v-check"><svg class="ic"><use href="#i-check"/></svg></span><h3>Estable entre particiones</h3><p>Validación cruzada de 5 pliegues por grupos: QWK <b>68,1 ± 1,0</b> en la línea base. Ninguna partición favorece por azar.</p></article>
+        <article class="tarjeta verif a" style="--d:6"><span class="v-check"><svg class="ic"><use href="#i-check"/></svg></span><h3>Whisper, medido</h3><p>Idioma correcto en <b>6 de 6</b> (≥ 98,9 %) y 0 % de error de palabras en 5 de 6, con voz sintética.</p><div class="mini-idiomas"><span>EN 100</span><span>ES 98,9</span><span>DE 99,8</span><span>FR 99,9</span><span>PT 99,4</span><span>IT 99,0</span></div></article>
+        <article class="tarjeta verif a" style="--d:7"><span class="v-check"><svg class="ic"><use href="#i-check"/></svg></span><h3>El LLM no se califica solo</h3><p>Un hueco, clave correcta, tipo de error pedido (ERRANT) y nivel ±1 (clasificador). Si falla, se regenera; si insiste, se descarta.</p></article>
+      </div>
+      <div class="banda-pruebas a" style="--d:8">
+        <span class="bp-num"><span data-contar="340">340</span>+</span>
+        <span>pruebas automáticas (backend y frontend) corren en CPU con modelos falsos: cada cambio se valida antes de llegar a la app.</span>
+      </div>
+    </section>
+
+    <!-- 11 · MUESTRA ============================================================ -->
+    <section class="diapo" data-id="muestra" data-t="25"
+      data-nota="Así se ve: un texto en cualquiera de los 6 idiomas, una grabación con su fluidez y un ejercicio corregido al momento. La versión real está en el stand, con el código QR del final.">
+      <header class="cabeza fila-cabeza">
+        <div>
+          <span class="sobre a">Una muestra</span>
+          <h2 class="a" style="--d:1">Pruébalo aquí mismo.</h2>
+        </div>
+        <div class="pestanas a" style="--d:2" role="tablist" id="pestanas">
+          <button type="button" role="tab" data-tab="texto" class="on"><svg class="ic"><use href="#i-texto"/></svg>Texto</button>
+          <button type="button" role="tab" data-tab="voz"><svg class="ic"><use href="#i-micro"/></svg>Voz</button>
+          <button type="button" role="tab" data-tab="practica"><svg class="ic"><use href="#i-diana"/></svg>Práctica</button>
+        </div>
+      </header>
+
+      <div class="panel-muestra a" style="--d:3">
+        <!-- Texto -->
+        <div class="panel on" data-panel="texto">
+          <div class="tarjeta mt-izq">
+            <span class="sobre suave">Elige un texto</span>
+            <div class="chips" id="chips-muestra"></div>
+            <div class="caja-texto" id="caja-texto"></div>
+            <button type="button" class="boton" id="btn-analizar"><svg class="ic"><use href="#i-lupa"/></svg>Analizar</button>
+            <ol class="pasos-analisis" id="pasos-analisis">
+              <li>Detectar idioma</li><li>Normalizar</li><li>XLM-R</li>
+            </ol>
+          </div>
+          <div class="tarjeta mt-der">
+            <div class="res-cab">
+              <div><span class="suave">Nivel estimado</span><strong class="nivel-grande" id="res-nivel">·</strong></div>
+              <div class="res-info" id="res-info"></div>
+            </div>
+            <div class="barras grandes" id="res-barras"></div>
+            <p class="aviso-est"><svg class="ic"><use href="#i-escudo"/></svg>Es una estimación del nivel del texto, no certifica el nivel de una persona.</p>
+          </div>
+        </div>
+
+        <!-- Voz -->
+        <div class="panel" data-panel="voz">
+          <div class="tarjeta voz-tarjeta">
+            <div class="voz-cab">
+              <button type="button" class="boton" id="btn-voz"><svg class="ic"><use href="#i-play"/></svg>Reproducir análisis</button>
+              <span class="etiqueta" id="voz-idioma">Idioma: ·</span>
+            </div>
+            <svg class="onda" id="onda" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <p class="transcripcion" id="transcripcion"></p>
+            <div class="voz-cifras">
+              <div><b id="v-ppm">·</b><span>palabras por minuto</span></div>
+              <div><b id="v-pausas">0</b><span>pausas &gt; 0,5 s</span></div>
+              <div><b id="v-mule">0</b><span>muletillas</span></div>
+              <div><b id="v-dur">0,0 s</b><span>duración</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Práctica -->
+        <div class="panel" data-panel="practica">
+          <div class="ejercicios" id="ejercicios"></div>
+        </div>
+      </div>
+      <p class="ilustr-linea a" style="--d:4" id="ilustr-linea">Texto y voz: animaciones con valores ilustrativos. Ejercicios: banco de ejemplos de Gapwise (en la app los escribe Qwen3). El resultado real está en la app.</p>
+    </section>
+
+    <!-- 12 · CIERRE ============================================================ -->
+    <section class="diapo cierre" data-id="cierre" data-t="10"
+      data-nota="Gapwise: mide tu nivel, encuentra tu brecha y practica justo eso. Escanea el código y pruébalo en el stand. Gracias.">
+      <div class="cierre-izq">
+        <div class="marca a"><svg class="logo-svg"><use href="#logo"/></svg><span>gapwise</span></div>
+        <h1 class="a" style="--d:1">Mide tu nivel.<br />Encuentra tu <em>brecha</em>.<br />Practica justo eso.</h1>
+        <div class="resumen-cifras a" style="--d:2">
+          <span><b>6</b> idiomas</span><span><b>19.784</b> textos limpios</span><span><b>96,4 %</b> a ±1 nivel</span><span><b>+15,6</b> QWK sobre la línea base</span>
+        </div>
+        <div class="sigue a" style="--d:3">
+          <span class="sobre suave">Lo que sigue</span>
+          <ul>
+            <li>Diagnóstico gramatical automático de tu texto (LLM + ERRANT)</li>
+            <li>Medir Whisper con grabaciones reales y acentos</li>
+            <li>Más textos de aprendices para subir la cifra en fuentes nuevas</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cierre-der a" style="--d:2">
+        <div class="tarjeta qr-tarjeta">
+          <span class="sobre">Pruébalo ahora</span>
+          <img src="assets/qr.svg" alt="Código QR a pjinteligentes.onrender.com" class="qr" />
+          <a href="https://pjinteligentes.onrender.com" target="_blank" rel="noopener" class="url">pjinteligentes.onrender.com</a>
+          <small class="suave">Acceso con el código que te da el equipo</small>
+        </div>
+      </div>
+      <p class="gracias a" style="--d:4">Gracias · ¿Preguntas?</p>
+      <p class="equipo a" style="--d:5">GapwiseTeam · Joan Sebastian Vargas Mosquera · Carlos Arturo Murcia Andrade · Miguel Angel Martinez Fernández</p>
+    </section>
+  </main>
+
+  <!-- Controles (fuera del escenario escalado) -->
+  <nav class="controles" aria-label="Navegación de la presentación">
+    <button type="button" id="btn-ant" aria-label="Anterior"><svg class="ic"><use href="#i-atras"/></svg></button>
+    <span id="contador">1 / 13</span>
+    <button type="button" id="btn-sig" aria-label="Siguiente"><svg class="ic"><use href="#i-flecha"/></svg></button>
+    <span class="sep"></span>
+    <button type="button" id="btn-reloj" aria-label="Temporizador (T)" title="Temporizador (T)"><svg class="ic"><use href="#i-reloj"/></svg></button>
+    <button type="button" id="btn-notas" aria-label="Notas (N)" title="Notas del orador (N)"><svg class="ic"><use href="#i-notas"/></svg></button>
+    <button type="button" id="btn-pantalla" aria-label="Pantalla completa (F)" title="Pantalla completa (F)"><svg class="ic"><use href="#i-pantalla"/></svg></button>
+  </nav>
+  <div class="puntos-nav" id="puntos-nav" aria-hidden="true"></div>
+
+  <div class="reloj" id="reloj" hidden>
+    <span id="reloj-t">4:00</span>
+    <small id="reloj-sug"></small>
+  </div>
+
+  <aside class="notas" id="notas" hidden>
+    <div class="notas-cab"><b>Guion</b><span id="notas-t"></span></div>
+    <p id="notas-txt"></p>
+    <small><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>T</kbd> temporizador · <kbd>N</kbd> notas · <kbd>F</kbd> pantalla completa</small>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
